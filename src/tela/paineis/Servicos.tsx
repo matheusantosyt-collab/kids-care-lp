@@ -48,16 +48,28 @@ export function Servicos() {
                 aria-pressed={on}
                 onClick={() => setAtivo(i)}
                 onPointerEnter={(e) => e.pointerType === 'mouse' && setAtivo(i)}
-                className={`group relative flex size-full flex-col justify-between overflow-hidden rounded-[18px] p-3 text-left outline-none transition-shadow focus-visible:ring-4 focus-visible:ring-white md:rounded-card md:p-6 ${tinta[i]} ${on ? 'ring-4 ring-white' : ''}`}
+                className={`group relative flex size-full flex-col gap-1.5 overflow-hidden rounded-[18px] p-1.5 pb-3 text-left outline-none transition-shadow focus-visible:ring-4 focus-visible:ring-white md:gap-3 md:rounded-card md:p-2.5 md:pb-5 ${tinta[i]} ${on ? 'ring-4 ring-white' : ''}`}
                 style={{ background: cor, boxShadow: 'inset 0 -10px 0 oklch(0 0 0 / 0.16), 0 24px 40px -20px oklch(0 0 0 / 0.6)' }}
               >
-                <Icon className={`size-7 transition-transform duration-500 md:size-12 ${on ? '-rotate-6 scale-110' : 'group-hover:-rotate-6'}`} strokeWidth={2.25} />
-                {on && (
-                  <span aria-hidden="true" className="absolute top-2 right-2 grid size-6 place-items-center rounded-full bg-white text-ink shadow-md md:top-4 md:right-4 md:size-8">
-                    <Check className="size-3.5 md:size-5" strokeWidth={3} />
-                  </span>
-                )}
-                <span className="text-sm leading-tight font-black md:text-2xl">{it.nome}</span>
+                {/* foto do serviço, encaixada no bloco */}
+                <span className="relative min-h-0 flex-1 overflow-hidden rounded-[13px] md:rounded-[18px]">
+                  <img
+                    src={it.image}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className={`absolute inset-0 size-full object-cover transition-[transform,filter] duration-700 ${on ? 'scale-105' : 'saturate-[0.85] group-hover:scale-105'}`}
+                  />
+                  {on && (
+                    <span aria-hidden="true" className="absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-full bg-white text-ink shadow-md md:top-3 md:right-3 md:size-8">
+                      <Check className="size-3.5 md:size-5" strokeWidth={3} />
+                    </span>
+                  )}
+                </span>
+                <span className="flex flex-col items-start gap-1 px-1.5 md:px-3 xl:flex-row xl:items-center xl:gap-2.5">
+                  <Icon className={`size-4 shrink-0 transition-transform duration-500 md:size-7 ${on ? '-rotate-6 scale-110' : 'group-hover:-rotate-6'}`} strokeWidth={2.5} />
+                  <span className="text-xs leading-tight font-black md:text-base xl:text-xl">{it.nome}</span>
+                </span>
               </button>
             </motion.li>
           )

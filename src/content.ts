@@ -6,7 +6,7 @@
 const whatsappNumero = '5581999371350'
 const mensagem = 'Olá! Gostaria de agendar uma visita ao Kids Care.'
 
-export type Servico = { nome: string; texto: string }
+export type Servico = { nome: string; texto: string; image: string }
 
 export const content = {
   nome: 'Espaço Infantil Kids Care',
@@ -24,11 +24,11 @@ export const content = {
   instagram: 'https://www.instagram.com/espacoinfantil.kidscaree/',
   // textos curtos das artes de matrícula; o do reforço não aparece nas artes
   servicos: [
-    { nome: 'Berçário', texto: 'Cuidado e estímulo em cada fase.' },
-    { nome: 'Educação Infantil', texto: 'Aprendizado com alegria e propósito, em uma rotina com atividades educativas e esportes.' },
-    { nome: 'Hotelzinho', texto: 'Mais tranquilidade para você.' },
-    { nome: 'Reforço escolar', texto: 'Apoio para a criança seguir aprendendo.' }, // TODO(revisar): texto a validar com a escola
-    { nome: 'Colônia de férias', texto: 'Diversão e muitas aventuras: atividades recreativas, esportes, culinária e muito mais.' },
+    { nome: 'Berçário', texto: 'Cuidado e estímulo em cada fase.', image: 'assets/fotos/servico-bercario.webp' },
+    { nome: 'Educação Infantil', texto: 'Aprendizado com alegria e propósito, em uma rotina com atividades educativas e esportes.', image: 'assets/fotos/servico-infantil.webp' },
+    { nome: 'Hotelzinho', texto: 'Mais tranquilidade para você.', image: 'assets/fotos/servico-hotelzinho.webp' },
+    { nome: 'Reforço escolar', texto: 'Apoio para a criança seguir aprendendo.', image: 'assets/fotos/servico-reforco.webp' }, // TODO(revisar): texto a validar com a escola
+    { nome: 'Colônia de férias', texto: 'Diversão e muitas aventuras: atividades recreativas, esportes, culinária e muito mais.', image: 'assets/fotos/servico-colonia.webp' },
   ] as Servico[],
   diferenciais: [
     { title: 'Ambiente seguro e estruturado', image: 'assets/fotos/espaco-sala.webp', alt: 'Sala clara de educação infantil com mesinhas e brinquedos (foto ilustrativa)' },
