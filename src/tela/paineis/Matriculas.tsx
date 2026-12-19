@@ -43,7 +43,7 @@ export function Matriculas() {
                 aria-pressed={on}
                 aria-label={`Ver foto: ${c.rotulo}`}
                 onClick={() => setFrente(i)}
-                className={`absolute h-[80%] max-h-full overflow-hidden rounded-[22px] bg-white shadow-2xl outline-none focus-visible:ring-4 focus-visible:ring-brand md:rounded-card ${on ? 'ring-4 ring-brand' : ''}`}
+                className={`foto absolute h-[80%] max-h-full overflow-hidden rounded-[22px] bg-ink-raised shadow-[0_40px_80px_-30px_rgb(0_0_0/0.8)] outline-none focus-visible:ring-4 focus-visible:ring-white md:rounded-card ${on ? 'ring-[3px] ring-brand ring-offset-[3px] ring-offset-ink' : ''}`}
                 style={{ aspectRatio: '3 / 4', zIndex: on ? 2 : 1 }}
                 initial={{ opacity: 0, y: 80, rotate: 0 }}
                 animate={{ opacity: 1, y: on ? 0 : 14, x: `${lado * (on ? 20 : 34)}%`, rotate: lado * (on ? 3 : 8), scale: on ? 1 : 0.82 }}
@@ -52,7 +52,7 @@ export function Matriculas() {
               >
                 <img src={c.src} alt={c.alt} width={1400} height={933} className="size-full object-cover" style={{ objectPosition: c.pos }} draggable={false} />
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
-                <span className="absolute inset-x-3 bottom-3 text-left md:inset-x-5 md:bottom-5">
+                <span className="absolute inset-x-3 bottom-3 z-[6] text-left md:inset-x-5 md:bottom-5">
                   <span className="text-[0.65rem] font-black tracking-[0.16em] text-sun uppercase md:text-xs">Matrículas abertas</span>
                   <span className="block text-base leading-tight font-black text-white md:text-2xl">{c.rotulo}</span>
                 </span>

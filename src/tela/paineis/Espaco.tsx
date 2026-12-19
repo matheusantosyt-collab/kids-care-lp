@@ -27,7 +27,7 @@ export function Espaco() {
       </Titulo>
 
       {/* foto: a nova sobe e cobre a anterior */}
-      <div className="relative min-h-0 overflow-hidden rounded-card bg-ink-raised shadow-2xl md:col-start-2 md:row-span-2 md:row-start-1">
+      <div className="foto relative min-h-0 overflow-hidden rounded-card bg-ink-raised shadow-[0_40px_80px_-30px_rgb(0_0_0/0.75)] md:col-start-2 md:row-span-2 md:row-start-1">
         {itens.map((p, i) => (
           // a nova foto sobe e cobre a anterior
           <motion.div
@@ -42,14 +42,14 @@ export function Espaco() {
             <img src={p.image} alt={i === ativo ? p.alt : ''} className="absolute inset-0 size-full object-cover" />
           </motion.div>
         ))}
-        <div aria-hidden="true" className="absolute inset-0 z-[3] bg-gradient-to-t from-ink/75 via-transparent to-transparent" />
+        <div aria-hidden="true" className="absolute inset-0 z-[3] bg-gradient-to-t from-ink/70 via-ink/5 to-transparent" />
         <AnimatePresence mode="wait">
           <motion.p
             key={ativo}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            className={`absolute bottom-4 left-4 z-[4] rounded-full px-3.5 py-1.5 text-xs font-extrabold ${ativo % 4 === 0 || ativo % 4 === 3 ? 'text-white' : 'text-ink'}`}
+            className={`absolute bottom-4 left-4 z-[6] rounded-full px-3.5 py-1.5 text-xs font-extrabold shadow-lg md:bottom-6 md:left-6 ${ativo % 4 === 0 || ativo % 4 === 3 ? 'text-white' : 'text-ink'}`}
             style={{ background: CORES[ativo % 4] }}
           >
             {ativo + 1} de {itens.length}

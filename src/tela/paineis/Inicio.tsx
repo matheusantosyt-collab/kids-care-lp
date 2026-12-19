@@ -106,22 +106,22 @@ export function Inicio({ ir }: { ir: (id: string) => void }) {
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="relative h-[86%] max-h-full aspect-[4/5]">
             <motion.figure
-              className="absolute top-0 left-[6%] h-[82%] overflow-hidden rounded-card border-4 border-white shadow-2xl"
+              className="absolute top-0 left-[6%] h-[82%] foto overflow-hidden rounded-card bg-white/15 p-1.5 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.75)] ring-1 ring-white/25 backdrop-blur-md md:p-2"
               style={{ aspectRatio: '3 / 4' }}
               initial={{ opacity: 0, y: 60, rotate: 0 }}
               animate={{ opacity: 1, y: 0, rotate: -4 }}
               transition={{ duration: 1.1, delay: 0.2, ease }}
             >
-              <img src="assets/fotos/hero-pintura.webp" alt="Menina sorrindo com o rosto pintado de tinta (foto ilustrativa)" className="size-full object-cover object-top" width={1000} height={1506} />
+              <img src="assets/fotos/hero-pintura.webp" alt="Menina sorrindo com o rosto pintado de tinta (foto ilustrativa)" className="size-full rounded-[22px] object-cover object-top" width={1000} height={1506} />
             </motion.figure>
             <motion.figure
-              className="absolute right-0 bottom-0 w-[50%] overflow-hidden rounded-[22px] border-4 border-white shadow-2xl"
+              className="absolute right-0 bottom-0 w-[50%] foto overflow-hidden rounded-[22px] bg-white/15 p-1.5 shadow-[0_30px_60px_-24px_rgb(0_0_0/0.8)] ring-1 ring-white/25 backdrop-blur-md"
               style={{ aspectRatio: '1 / 1' }}
               initial={{ opacity: 0, x: 40, rotate: 0 }}
               animate={{ opacity: 1, x: 0, rotate: 6 }}
               transition={{ duration: 1.1, delay: 0.45, ease }}
             >
-              <img src="assets/fotos/hero-amigos.webp" alt="Três crianças rindo juntas (foto ilustrativa)" className="size-full object-cover" width={800} height={1199} />
+              <img src="assets/fotos/hero-amigos.webp" alt="Três crianças rindo juntas (foto ilustrativa)" className="size-full rounded-[16px] object-cover" width={800} height={1199} />
             </motion.figure>
             {/* selo */}
             <motion.div
