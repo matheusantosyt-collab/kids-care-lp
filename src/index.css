@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+
+/* Tela única: um quadro de 100dvh, sem rolagem de página. Os painéis trocam no lugar. */
+
+/* telas baixas (notebooks): esconde textos secundários para tudo caber */
+@custom-variant tall (@media (min-height: 800px));
+
+@theme {
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 28px;
+  --radius-inner: 20px;
+
+  /* Marca Kids Care: verde do logo + as cores dos blocos de montar (amarelo, vermelho, azul) */
+  --color-brand: oklch(0.78 0.21 142);
+  --color-brand-strong: oklch(0.55 0.17 145);
+  --color-brand-soft: oklch(0.94 0.06 142);
+  --color-sun: oklch(0.86 0.17 90);
+  --color-berry: oklch(0.64 0.21 25);
+  --color-sky: oklch(0.66 0.15 245);
+  --color-tangerine: oklch(0.75 0.17 55);
+  --color-navy: oklch(0.38 0.13 262);
+  --color-navy-deep: oklch(0.3 0.11 262);
+  --color-ink: oklch(0.22 0.07 262);
+  --color-ink-raised: oklch(0.28 0.08 262);
+  --color-cream: oklch(0.985 0.006 100);
+  --color-sand: oklch(0.955 0.015 100);
+  --color-text: oklch(0.44 0.008 260);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden; /* a página nunca rola */
+    overscroll-behavior: none;
+  }
+  body {
+    @apply bg-ink font-sans text-white/75 antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-bold text-white;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .btn-brand {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold text-white transition duration-300;
+    background: linear-gradient(180deg in oklch, oklch(0.64 0.19 143), var(--color-brand-strong));
+    box-shadow: 0 1px 0 rgb(255 255 255 / 25%) inset, 0 10px 24px -10px oklch(0.6 0.19 143 / 70%);
+  }
+  .btn-brand:hover { @apply -translate-y-0.5; }
+  .btn-glass {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[0.95rem] font-semibold text-white backdrop-blur-md transition duration-300;
+    background: rgb(255 255 255 / 8%);
+    border: 1px solid rgb(255 255 255 / 18%);
+  }
+  .btn-glass:hover { background: rgb(255 255 255 / 16%); }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[0.7rem] font-semibold tracking-[0.2em] text-brand uppercase;
+  }
+  /* títulos dos painéis: escalam pela altura da tela, para tudo caber sem rolar */
+  .panel-title {
+    font-size: clamp(1.75rem, min(4.6vh, 3.2vw), 3.4rem);
+    @apply leading-[1.04] font-extrabold;
+    letter-spacing: -0.035em;
+  }
+  .hero-title {
+    font-size: clamp(2.3rem, min(7.6vh, 6vw), 6.5rem);
+    @apply leading-[0.95] font-extrabold;
+    letter-spacing: -0.045em;
+  }
+  .glass {
+    @apply backdrop-blur-xl;
+    background: oklch(0.28 0.08 262 / 0.55);
+    border: 1px solid oklch(1 0 0 / 0.1);
+  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* grão sutil por cima de tudo */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* fundo vivo: manchas da marca que derivam devagar */
+.blob {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  will-change: transform;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(calc(var(--dx, 10vmax) * 0.6), calc(var(--dy, 6vmax) * 1.1), 0) scale(1.12); }
+  100% { transform: translate3d(var(--dx, 10vmax), var(--dy, 6vmax), 0) scale(0.92); }
+}
+
+/* borda em degradê girando (cards de destaque) */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.glow-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--color-ink-raised), var(--color-ink-raised)) padding-box,
+    conic-gradient(from var(--angle) in oklch, transparent 0deg, var(--color-brand) 50deg, var(--color-sun) 100deg, var(--color-sky) 140deg, transparent 160deg) border-box,
+    linear-gradient(oklch(1 0 0 / 0.1), oklch(1 0 0 / 0.1)) border-box;
+  animation: spin-angle 7s linear infinite;
+}
+@keyframes spin-angle { to { --angle: 360deg; } }
+
+.shine { position: relative; overflow: hidden; }
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 35%) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: shine 4.5s ease-in-out infinite;
+}
+@keyframes shine { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+
+/* fio fino de borda (modal de inscrição) */
+.hairline { border: 1px solid rgb(0 0 0 / 10%); }
