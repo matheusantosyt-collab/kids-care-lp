@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { MapPin, Navigation } from 'lucide-react'
-import { WhatsApp } from '../../components/Blocos'
+import { Bloco, WhatsApp } from '../../components/Blocos'
 import { content } from '../../content'
 import { Titulo } from '../Titulo'
 
@@ -38,7 +38,10 @@ export function Visite() {
           transition={{ duration: 0.6, delay: 0.15, ease }}
           className="glass flex items-center gap-3 rounded-2xl p-2.5 md:gap-5 md:rounded-card md:p-4"
         >
-          <img src="assets/fachada.webp" alt="Fachada colorida do Kids Care" width={150} height={150} className="size-16 shrink-0 rounded-xl object-cover md:size-28 md:rounded-2xl" />
+          <span aria-hidden="true" className="relative grid size-16 shrink-0 place-items-center rounded-xl bg-brand-soft md:size-24 md:rounded-2xl">
+            <MapPin className="size-7 text-brand-strong md:size-10" strokeWidth={2.5} />
+            <Bloco cor="var(--color-sun)" className="absolute -top-1 -right-2 h-4 w-6 rotate-12 text-[6px] md:h-6 md:w-9" />
+          </span>
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 text-xs font-black tracking-[0.14em] text-brand uppercase">
               <MapPin className="size-3.5" strokeWidth={2.75} /> Endereço

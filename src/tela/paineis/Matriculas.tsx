@@ -7,21 +7,10 @@ import { Titulo } from '../Titulo'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
+// fotos ilustrativas (Unsplash), cortadas em retrato, com o nome da turma por cima
 const cartazes = [
-  {
-    src: 'assets/divulgacao.webp',
-    w: 486,
-    h: 640,
-    rotulo: 'Matrículas 2027',
-    alt: 'Cartaz Matrículas abertas para 2027: berçário, educação infantil, hotelzinho, transporte escolar e colônia de férias, Rua Celestino Neves, 148, Iputinga, (81) 99937-1350',
-  },
-  {
-    src: 'assets/matriculas.webp',
-    w: 360,
-    h: 640,
-    rotulo: 'Colônia de Férias 2027',
-    alt: 'Cartaz Matrículas abertas 2027, Educação Infantil e Hotelzinho, e Colônia de Férias 2027 com atividades recreativas, esportes e culinária',
-  },
+  { src: 'assets/fotos/matricula-infantil.webp', pos: '40% 50%', rotulo: 'Educação Infantil e Hotelzinho', alt: 'Crianças brincando com brinquedos numa sala iluminada (foto ilustrativa)' },
+  { src: 'assets/fotos/matricula-colonia.webp', pos: '50% 50%', rotulo: 'Colônia de Férias 2027', alt: 'Crianças brincando com um paraquedas colorido na grama (foto ilustrativa)' },
 ]
 
 const colonia = [
@@ -31,7 +20,7 @@ const colonia = [
   { icon: Sparkles, t: 'E muito mais' },
 ]
 
-/** Campanha 2027: os dois cartazes em leque (o escolhido vem para a frente) e o resumo ao lado. */
+/** Campanha 2027: duas fotos em leque (o escolhido vem para a frente) e o resumo ao lado. */
 export function Matriculas() {
   const [frente, setFrente] = useState(0)
 
@@ -52,16 +41,21 @@ export function Matriculas() {
                 key={c.src}
                 type="button"
                 aria-pressed={on}
-                aria-label={`Ver cartaz: ${c.rotulo}`}
+                aria-label={`Ver foto: ${c.rotulo}`}
                 onClick={() => setFrente(i)}
-                className={`absolute h-[92%] max-h-full overflow-hidden rounded-[22px] bg-white shadow-2xl outline-none focus-visible:ring-4 focus-visible:ring-brand md:rounded-card ${on ? 'ring-4 ring-brand' : ''}`}
-                style={{ aspectRatio: `${c.w} / ${c.h}`, zIndex: on ? 2 : 1 }}
+                className={`absolute h-[80%] max-h-full overflow-hidden rounded-[22px] bg-white shadow-2xl outline-none focus-visible:ring-4 focus-visible:ring-brand md:rounded-card ${on ? 'ring-4 ring-brand' : ''}`}
+                style={{ aspectRatio: '3 / 4', zIndex: on ? 2 : 1 }}
                 initial={{ opacity: 0, y: 80, rotate: 0 }}
-                animate={{ opacity: 1, y: on ? 0 : 14, x: `${lado * (on ? 18 : 52)}%`, rotate: lado * (on ? 3 : 9), scale: on ? 1 : 0.86 }}
+                animate={{ opacity: 1, y: on ? 0 : 14, x: `${lado * (on ? 20 : 34)}%`, rotate: lado * (on ? 3 : 8), scale: on ? 1 : 0.82 }}
                 whileHover={on ? { scale: 1.02 } : { scale: 0.9 }}
                 transition={{ type: 'spring', stiffness: 170, damping: 20, delay: 0.1 + i * 0.08 }}
               >
-                <img src={c.src} alt={c.alt} width={c.w} height={c.h} className="size-full object-cover" draggable={false} />
+                <img src={c.src} alt={c.alt} width={1400} height={933} className="size-full object-cover" style={{ objectPosition: c.pos }} draggable={false} />
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
+                <span className="absolute inset-x-3 bottom-3 text-left md:inset-x-5 md:bottom-5">
+                  <span className="text-[0.65rem] font-black tracking-[0.16em] text-sun uppercase md:text-xs">Matrículas abertas</span>
+                  <span className="block text-base leading-tight font-black text-white md:text-2xl">{c.rotulo}</span>
+                </span>
                 {!on && <span aria-hidden="true" className="absolute inset-0 bg-ink/35" />}
               </motion.button>
             )

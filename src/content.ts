@@ -1,5 +1,6 @@
 // Conteúdo do Espaço Infantil Kids Care, tirado do material enviado (Conteudo.txt e artes de 2027).
-// TODO(revisar): confirmar horários, idades atendidas e autorização de uso das imagens com crianças.
+// Fotos ilustrativas do Unsplash (ver public/assets/fotos/CREDITOS.md); só o logo é da escola.
+// TODO(revisar): confirmar horários e idades atendidas.
 // TODO(revisar): o cartaz anuncia transporte escolar; ficou fora dos serviços até a escola confirmar.
 
 const whatsappNumero = '5581999371350'
@@ -30,9 +31,9 @@ export const content = {
     { nome: 'Colônia de férias', texto: 'Diversão e muitas aventuras: atividades recreativas, esportes, culinária e muito mais.' },
   ] as Servico[],
   diferenciais: [
-    { title: 'Ambiente seguro e estruturado', image: 'assets/sala.webp', alt: 'Sala do Kids Care com mesas coloridas' },
-    { title: 'Atividades que estimulam o desenvolvimento', image: 'assets/atividade.webp', alt: 'Criança mostrando uma atividade com a palavra RODA' },
-    { title: 'Equipe qualificada e carinhosa', image: 'assets/criancas-sala.webp', alt: 'Crianças desenhando na sala, na arte de matrículas 2027' },
-    { title: 'Respeito à individualidade de cada criança', image: 'assets/criancas-colonia.webp', alt: 'Crianças sorrindo com o uniforme do Kids Care' },
+    { title: 'Ambiente seguro e estruturado', image: 'assets/fotos/espaco-sala.webp', alt: 'Sala clara de educação infantil com mesinhas e brinquedos (foto ilustrativa)' },
+    { title: 'Atividades que estimulam o desenvolvimento', image: 'assets/fotos/espaco-blocos.webp', alt: 'Menino empilhando cubos coloridos (foto ilustrativa)' },
+    { title: 'Equipe qualificada e carinhosa', image: 'assets/fotos/espaco-equipe.webp', alt: 'Professora mostrando blocos coloridos a crianças pequenas (foto ilustrativa)' },
+    { title: 'Respeito à individualidade de cada criança', image: 'assets/fotos/espaco-brincar.webp', alt: 'Criança sorrindo numa piscina de bolinhas (foto ilustrativa)' },
   ],
 }

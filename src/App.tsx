@@ -5,7 +5,7 @@ import { Tela } from './tela/Tela'
 export function App() {
   return (
     <MotionConfig reducedMotion="never">
-      <LoaderProvider assets={['assets/logo.webp', 'assets/atividade.webp']}>
+      <LoaderProvider assets={['assets/logo.webp', 'assets/fotos/hero-pintura.webp']}>
         <Tela />
       </LoaderProvider>
     </MotionConfig>

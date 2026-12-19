@@ -112,7 +112,7 @@ export function Inicio({ ir }: { ir: (id: string) => void }) {
               animate={{ opacity: 1, y: 0, rotate: -4 }}
               transition={{ duration: 1.1, delay: 0.2, ease }}
             >
-              <img src="assets/atividade.webp" alt="Criança do Kids Care mostrando uma atividade com a palavra RODA" className="size-full object-cover" width={360} height={480} />
+              <img src="assets/fotos/hero-pintura.webp" alt="Menina sorrindo com o rosto pintado de tinta (foto ilustrativa)" className="size-full object-cover object-top" width={1000} height={1506} />
             </motion.figure>
             <motion.figure
               className="absolute right-0 bottom-0 w-[50%] overflow-hidden rounded-[22px] border-4 border-white shadow-2xl"
@@ -121,7 +121,7 @@ export function Inicio({ ir }: { ir: (id: string) => void }) {
               animate={{ opacity: 1, x: 0, rotate: 6 }}
               transition={{ duration: 1.1, delay: 0.45, ease }}
             >
-              <img src="assets/criancas-colonia.webp" alt="Crianças sorrindo com o uniforme do Kids Care" className="size-full object-cover" width={250} height={258} />
+              <img src="assets/fotos/hero-amigos.webp" alt="Três crianças rindo juntas (foto ilustrativa)" className="size-full object-cover" width={800} height={1199} />
             </motion.figure>
             {/* selo */}
             <motion.div

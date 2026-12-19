@@ -29,7 +29,7 @@ export function Espaco() {
       {/* foto: a nova sobe e cobre a anterior */}
       <div className="relative min-h-0 overflow-hidden rounded-card bg-ink-raised shadow-2xl md:col-start-2 md:row-span-2 md:row-start-1">
         {itens.map((p, i) => (
-          // foto inteira (contain) sobre a mesma foto desfocada: nada é cortado, mesmo nas pequenas
+          // a nova foto sobe e cobre a anterior
           <motion.div
             key={p.image}
             aria-hidden={i === ativo ? undefined : true}
@@ -39,8 +39,7 @@ export function Espaco() {
             animate={{ clipPath: i === ativo ? 'inset(0% 0% 0% 0%)' : 'inset(100% 0% 0% 0%)', scale: i === ativo ? 1 : 1.1 }}
             transition={{ duration: 0.9, ease }}
           >
-            <img src={p.image} alt="" className="absolute inset-0 size-full scale-125 object-cover opacity-60 blur-2xl" />
-            <img src={p.image} alt={i === ativo ? p.alt : ''} className="absolute inset-0 size-full object-contain drop-shadow-2xl" />
+            <img src={p.image} alt={i === ativo ? p.alt : ''} className="absolute inset-0 size-full object-cover" />
           </motion.div>
         ))}
         <div aria-hidden="true" className="absolute inset-0 z-[3] bg-gradient-to-t from-ink/75 via-transparent to-transparent" />
